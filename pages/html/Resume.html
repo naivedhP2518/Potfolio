@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume | Naivedh Patel</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/resume.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="../../index.html" class="logo">
+        <span class="logo-text">NF Patel</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="project.html">Project</a></li>
+        <li><a href="Edition.html">Editions</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="resume-container">
+    <div class="resume-header">
+      <h1>My <span>Resume</span></h1>
+      <p>I am <span id="typing-text"></span><span class="typing-cursor"></span></p>
+    </div>
+    <div class="resume-viewer-wrapper" id="resume-viewer">
+      <div class="viewer-toolbar">
+        <div class="toolbar-left">
+          <i class='bx bxs-file-pdf'></i>
+          <span>Resume_Naivedh_Patel.pdf</span>
+        </div>
+        <div class="toolbar-right">
+          <button onclick="toggleFullscreen()" title="Toggle Fullscreen"><i class='bx bx-fullscreen'></i></button>
+          <a href="../../assets/docs/Resume Naivedh Patel.pdf" download title="Download"><i class='bx bxs-download'></i></a>
+        </div>
+      </div>
+      <iframe src="../../assets/docs/Resume Naivedh Patel.pdf#toolbar=0&navpanes=0" id="resume-iframe"></iframe>
+    </div>
+    <a href="../../assets/docs/Resume Naivedh Patel.pdf" download class="download-btn">
+      <i class='bx bxs-download'></i> Download PDF
+    </a>
+  </main>
+
+  <footer><p>© 2025 Naivedh Patel | All Rights Reserved</p></footer>
+
+  <script>
+    const textElement = document.getElementById("typing-text");
+    const phrases = ["Web Developer", "Video Editor"];
+    let pIdx = 0; let cIdx = 0; let isDel = false;
+    function type() {
+      const cur = phrases[pIdx];
+      textElement.textContent = cur.substring(0, isDel ? cIdx-- : cIdx++);
+      let speed = isDel ? 75 : 150;
+      if (!isDel && cIdx > cur.length) { speed = 2000; isDel = true; }
+      else if (isDel && cIdx < 0) { isDel = false; pIdx = (pIdx + 1) % phrases.length; cIdx = 0; speed = 500; }
+      setTimeout(type, speed);
+    }
+    function toggleFullscreen() {
+      const viewer = document.getElementById('resume-viewer');
+      if (!document.fullscreenElement) {
+        viewer.requestFullscreen().catch(err => {
+          alert(`Error attempting to enable full-screen mode: ${err.message} (${err.name})`);
+        });
+      } else {
+        document.exitFullscreen();
+      }
+    }
+    window.onload = type;
+  </script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+/* --- RESUME VIEWER --- */
+.resume-container { 
+  flex: 1; 
+  padding: 140px 10% 60px; 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center;
+  background: radial-gradient(circle at center, rgba(191, 90, 242, 0.05), transparent);
+}
+
+.resume-header { 
+  text-align: center; 
+  margin-bottom: 50px; 
+}
+.resume-header h1 { 
+  font-size: 48px; 
+  font-weight: 800; 
+  margin-bottom: 15px;
+  letter-spacing: -1px;
+}
+.resume-header h1 span { 
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.resume-header p {
+    font-size: 20px;
+    color: var(--text-muted);
+}
+
+#typing-text { 
+  color: var(--accent); 
+  font-weight: 600; 
+}
+
+.typing-cursor { 
+  display: inline-block; 
+  width: 2px; 
+  height: 1.2em; 
+  background-color: var(--accent); 
+  margin-left: 5px; 
+  vertical-align: middle; 
+  animation: blink 0.7s infinite; 
+}
+
+@keyframes blink { 
+  0%, 100% { opacity: 1; } 
+  50% { opacity: 0; } 
+}
+
+.resume-viewer-wrapper { 
+  width: 100%; 
+  max-width: 1000px; 
+  height: 85vh; 
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.1); 
+  border-radius: 24px; 
+  overflow: hidden; 
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+  transition: all 0.4s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.viewer-toolbar {
+    width: 100%;
+    padding: 15px 25px;
+    background: rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+.toolbar-left i {
+    font-size: 24px;
+    color: #ff4b4b; /* PDF Red icon */
+}
+
+.toolbar-right {
+    display: flex;
+    gap: 15px;
+}
+
+.toolbar-right button, .toolbar-right a {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: #fff;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 18px;
+}
+
+.toolbar-right button:hover, .toolbar-right a:hover {
+    background: var(--accent);
+    transform: scale(1.1);
+}
+
+.resume-viewer-wrapper:fullscreen {
+    max-width: none;
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+}
+
+iframe { 
+  width: 100%; 
+  flex: 1;
+  border: none; 
+}
+
+.download-btn { 
+  margin-top: 50px; 
+  background: var(--accent); 
+  color: #fff; 
+  padding: 18px 40px; 
+  border-radius: 15px; 
+  font-weight: 700; 
+  font-size: 18px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 10px 20px rgba(191, 90, 242, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.download-btn:hover {
+  background: #fff;
+  color: var(--accent);
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 15px 30px rgba(191, 90, 242, 0.5);
+}
+
+.download-btn i {
+    font-size: 24px;
+}
+
+@media (max-width: 768px) {
+  .resume-header h1 { font-size: 32px; }
+  .resume-container { padding: 120px 5% 40px; }
+  .resume-viewer-wrapper { height: 60vh; border-radius: 15px; }
+  .download-btn { padding: 15px 30px; font-size: 16px; }
+}
